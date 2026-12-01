@@ -1,0 +1,369 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&display=swap");
+
+body,
+body * {
+  font-family: "Oswald", "Railroad Gothic", "Arial Narrow", sans-serif;
+}
+
+.lns_nav {
+  background-color: #00693e;
+  padding: 0 1.5rem;
+}
+
+.lns_nav .nav_title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: inherit;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.lns_nav .brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 100%;
+  left: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.lns_nav .brand-logo img {
+  height: 44px;
+}
+
+.lns_nav ul li.active {
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+main {
+  padding: 1.5rem;
+}
+
+.club_form button:focus {
+  background-color: #222;
+}
+
+.club_form .delete_button:focus,
+.club_form .remove_user_button:focus {
+  background-color: #c62828;
+}
+
+.page_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.add_student_button {
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  background-color: #00693e;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.add_student_button:hover {
+  background-color: #004d2d;
+}
+
+.student_row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.student_actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.delete_student_button {
+  padding: 0.25rem 0.9rem;
+  border: 1px solid #c62828;
+  border-radius: 999px;
+  background: transparent;
+  color: #c62828;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.delete_student_button:hover,
+.delete_student_button:focus {
+  background-color: #c62828;
+  color: #fff;
+}
+
+.edit_button {
+  padding: 0.25rem 0.9rem;
+  border: 1px solid #00693e;
+  border-radius: 999px;
+  color: #00693e;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.edit_button:hover {
+  background-color: #00693e;
+  color: #fff;
+}
+
+.student_avatar {
+  display: block;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.club_container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.club_card {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+  background-color: #f0f0f0;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  box-sizing: border-box;
+  height: 3.5in;
+  overflow: hidden;
+  padding: 1rem;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.club_card[data-id] {
+  cursor: pointer;
+}
+
+.club_logo {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.club_members {
+  max-width: 600px;
+  font-size: 1.3rem;
+}
+
+.club_member {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: inherit;
+}
+
+.club_member img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.card_edit_button {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.25rem 0.9rem;
+  border: 1px solid #00693e;
+  border-radius: 999px;
+  color: #00693e;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.card_edit_button:hover {
+  background-color: #00693e;
+  color: #fff;
+}
+
+.club_card:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  transform: translateY(-2px);
+}
+
+.club_card img {
+  display: block;
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+}
+
+.club_card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.club_card p {
+  margin: 0;
+  color: #555;
+  font-size: 0.8rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.add_card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #999;
+  color: #666;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.add_card .plus {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.add_card .add_label {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.add_card:hover {
+  color: #000;
+  border-color: #000;
+}
+
+.back_link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  color: #222;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.back_link span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 1.1rem;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.back_link:hover span {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+  transform: translateX(-3px);
+}
+
+.back_link:hover {
+  text-decoration: underline;
+}
+
+.club_form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 480px;
+}
+
+.club_form input,
+.club_form textarea {
+  padding: 0.5rem;
+  font: inherit;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.club_form button {
+  margin-top: 0.75rem;
+  padding: 0.6rem 1rem;
+  font: inherit;
+  border: none;
+  border-radius: 8px;
+  background: #222;
+  color: #fff;
+  cursor: pointer;
+}
+
+.add_user_row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.add_user_row select {
+  flex: 1;
+  padding: 0.5rem;
+  font: inherit;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.add_user_row button {
+  margin-top: 0;
+}
+
+.member_list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member_list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem 0;
+}
+
+.member_info {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.member_avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.club_form .remove_user_button {
+  margin-top: 0;
+  padding: 0.25rem 0.6rem;
+  background: #c62828;
+}
+
+.club_form .delete_button {
+  margin-top: 0;
+  background: #c62828;
+}
+
+.club_form button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

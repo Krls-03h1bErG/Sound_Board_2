@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Create a New Sound</title>
+    <link rel="stylesheet" href="../style.css">
+    <script src="create_soundboard.js" defer></script>
+  </head>
+  <body>
+    <nav class="lns_nav">
+      <div class="nav-wrapper">
+        <a href="view_soundboard.html" class="brand-logo"><img src="https://resources.finalsite.net/images/f_auto,q_auto,t_image_size_2/v1786973953/knoxschoolsorg/xvau4g2abw9zti617eco/LNSTEMColor3x.png" alt="L&amp;N STEM logo"><span>L&amp;N STEM</span></a>
+        <h1 class="nav_title">Create a new sound</h1>
+        <ul class="right">
+          <li><a href="view_soundboard.html">Home</a></li>
+                    <li><a href="../students/students.html">Students</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main>
+      <a href="view_soundboard.html" class="back_link"><span aria-hidden="true">&larr;</span>       Back to Sound Board</a>
+            <form id="soundboard_form" class="soundboard_form">
+        <label for="name">Sound name</label>
+        <input id="name" name="name" type="text" class="browser-default" required>
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="5" class="browser-default" required></textarea>
+
+        <label for="thumbnail">Image URL (optional)</label>
+        <input id="thumbnail" name="thumbnail" type="url" class="browser-default" placeholder="https://...">
+        <button type="submit">Create club</button>
+      </form>
+    </main>
+  </body>
+</html>
