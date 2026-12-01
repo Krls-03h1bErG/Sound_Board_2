@@ -9,7 +9,7 @@ async function fetchClubs() {
   console.log(all_soundboards);
 
   for(let soundboard of all_soundboards){
-      document.getElementById("page-title").innerHTML +=
+      document.getElementById("soundboards").innerHTML +=
     //   Card populated by API data
       `<div class='club_card' data-id='${soundboard['id']}'>
         <h3>${soundboard['createdAt']}</h3>
