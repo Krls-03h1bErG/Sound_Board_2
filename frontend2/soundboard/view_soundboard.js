@@ -4,7 +4,7 @@ const API_URL = `${API_ORIGIN}`;
 let all_soundboards = [];
 
 async function fetchClubs() {
-  const response = await fetch(`${API_URL}/soundboard`);
+  const response = await fetch(`${API_URL}/Soundboard`);
   all_soundboards = await response.json();
   console.log(all_soundboards);
 
@@ -12,10 +12,11 @@ async function fetchClubs() {
       document.getElementById("soundboards").innerHTML +=
     //   Card populated by API data
       `<div class='club_card' data-id='${soundboard['id']}'>
+        <img src='${soundboard['image']}' alt='${soundboard['name']}'>
         <h3>${soundboard['createdAt']}</h3>
         <h3>${soundboard['name']}</h3>
         <p>${soundboard['Buttons']}</p>
-        <a class='card_edit_button' href='edit_club.html?id=${club['id']}'>Edit</a>
+        <a class='card_edit_button' href='edit_soundboard.html?id=${soundboard['id']}'>Edit</a>
       </div>`
   }
 
