@@ -12,15 +12,15 @@ async function fetchClubs() {
       document.getElementById("page-title").innerHTML +=
     //   Card populated by API data
       `<div class='club_card' data-id='${soundboard['id']}'>
-        <h3>${soundboard['createdAt']}</h3>
-        <h3>${soundboard['name']}</h3>
+        <h3>${soundboard['createdAt']}</h3> 
+        <h>${soundboard['name']}</h3>
         <p>${soundboard['Buttons']}</p>
-        <a class='card_edit_button' href='edit_club.html?id=${club['id']}'>Edit</a>
+        <a class='card_edit_button' href='edit_soundboard.html?id=${soundboard['id']}'>Edit</a>
       </div>`
   }
 
   // The add card always goes last
-  document.getElementById('clubs').innerHTML +=
+  document.getElementById('page-title').innerHTML +=
     `<a href='new_club.html' class='club_card add_card' aria-label='Create a new club'>
       <span class='plus'>+</span>
       <span class='add_label'>Add a new club</span>
