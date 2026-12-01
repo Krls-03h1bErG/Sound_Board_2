@@ -1,10 +1,10 @@
-const API_ORIGIN = "https://6afcab10892984c4494bd9fb.mockapi.io"; //https://6afcab10892984c4494bd9fb.mockapi.io/Soundboard
+const API_ORIGIN = "https://6afcab10892984c4494bd9fb.mockapi.io/soundboard"; //https://6afcab10892984c4494bd9fb.mockapi.io/Soundboard
 const API_URL = `${API_ORIGIN}`;
 
 let all_soundboards = [];
 
 async function fetchClubs() {
-  const response = await fetch(`${API_URL}/Soundboard`);
+  const response = await fetch(`${API_URL}/soundboard`);
   all_soundboards = await response.json();
   console.log(all_soundboards);
 
@@ -28,7 +28,7 @@ async function fetchClubs() {
 }
 
 // Clicking a card opens its club page; the Edit button keeps its own link
-document.getElementById('clubs').addEventListener('click', (event) => {
+document.getElementById('soundboards').addEventListener('click', (event) => {
   const card = event.target.closest('.club_card[data-id]');
   if (!card || event.target.closest('.card_edit_button')) return;
   window.location.href = `club.html?id=${card.dataset.id}`;

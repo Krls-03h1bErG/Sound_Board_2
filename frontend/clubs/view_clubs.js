@@ -4,7 +4,7 @@ const API_URL = `${API_ORIGIN}`;
 let all_clubs = [];
 
 async function fetchClubs() {
-  const response = await fetch(`${API_URL}/Soundboard`);
+  const response = await fetch(`${API_URL}/soundboard`);
   all_clubs = await response.json();
   console.log(all_clubs);
 

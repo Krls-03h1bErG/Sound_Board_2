@@ -4,7 +4,7 @@ const API_URL = `${API_ORIGIN}`;
 let all_soundboards = [];
 
 async function fetchClubs() {
-  const response = await fetch(`${API_URL}/Soundboard`);
+  const response = await fetch(`${API_URL}/soundboard`);
   all_soundboards = await response.json();
   console.log(all_soundboards);
 
@@ -20,7 +20,7 @@ async function fetchClubs() {
   }
 
   // The add card always goes last
-  document.getElementById('clubs').innerHTML +=
+  document.getElementById('soundboards').innerHTML +=
     `<a href='new_club.html' class='club_card add_card' aria-label='Create a new club'>
       <span class='plus'>+</span>
       <span class='add_label'>Add a new club</span>
@@ -28,7 +28,7 @@ async function fetchClubs() {
 }
 
 // Clicking a card opens its club page; the Edit button keeps its own link
-document.getElementById('clubs').addEventListener('click', (event) => {
+document.getElementById('soundboards').addEventListener('click', (event) => {
   const card = event.target.closest('.club_card[data-id]');
   if (!card || event.target.closest('.card_edit_button')) return;
   window.location.href = `club.html?id=${card.dataset.id}`;
