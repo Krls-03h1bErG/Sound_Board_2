@@ -21,18 +21,18 @@ async function loadbutton() {
   document.getElementById("button_logo").src = Soundboard.image;
   document.getElementById("button_logo").alt = Soundboard.name;
 
+  const soundboardButtons = Array.isArray(Soundboard.Buttons)
+    ? Soundboard.Buttons.map(String)
+    : [];
   const members = Button
-    .filter((button) => Soundboard.buttons.map(String).includes(button.id))
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .filter((button) => soundboardButtons.includes(button.id))
+    .sort((a, b) => a.sound.localeCompare(b.sound));
 
   document.getElementById("button_members").innerHTML = members.length
     ? members
         .map(
           (button) => `<li class="collection-item">
-            <a class="button_member" href="../students/student.html?id=${button.id}">
-              <img src="${button.avatar}" alt="">
-              <span>${button.name}</span>
-            </a>
+            <span class="button_member">${button.sound}</span>
           </li>`
         )
         .join("")

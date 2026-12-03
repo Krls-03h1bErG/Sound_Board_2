@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <title>Edit Club</title>
+    <title>Edit Soundboard</title>
     <link rel="stylesheet" href="../style.css">
     <script src="edit_soundboard.js" defer></script>
   </head>
@@ -9,35 +9,33 @@
     <nav class="lns_nav">
       <div class="nav-wrapper">
         <a href="view_soundboard.html" class="brand-logo"><img src="https://resources.finalsite.net/images/f_auto,q_auto,t_image_size_2/v1786973953/knoxschoolsorg/xvau4g2abw9zti617eco/LNSTEMColor3x.png" alt="L&amp;N STEM logo"><span>L&amp;N STEM</span></a>
-        <h1 class="nav_title">Edit club</h1>
+        <h1 class="nav_title">Edit soundboard</h1>
         <ul class="right">
           <li><a href="view_soundboard.html">Home</a></li>
-                    <li><a href="../button/button.html">Students</a></li>
+          <li><a href="../button/list_button.html">Buttons</a></li>
         </ul>
       </div>
     </nav>
     <main>
-      <a href="view_soundboard.html" class="back_link"><span aria-hidden="true">&larr;</span>       Back to clubs</a>
-            <form id="club_form" class="club_form">
-                    <label for="name">Club name</label>
+      <a href="view_soundboard.html" class="back_link"><span aria-hidden="true">&larr;</span> Back to soundboards</a>
+      <form id="soundboard_form" class="club_form">
+        <label for="name">Soundboard name</label>
         <input id="name" name="name" type="text" class="browser-default" required>
 
-        <label for="description">Description</label>
-        <textarea id="description" name="description" rows="5" class="browser-default" required></textarea>
+        <label for="image">Image URL</label>
+        <input id="image" name="image" type="url" class="browser-default">
 
-        <label for="thumbnail">Image URL</label>
-        <input id="thumbnail" name="thumbnail" type="url" class="browser-default">
-
-        <label for="user_select">Members</label>
+        <label for="button_select">Buttons</label>
         <ul id="member_list" class="member_list"></ul>
         <div class="add_user_row">
-          <select id="user_select" class="browser-default"></select>
-          <button type="button" id="add_user_button">Add user</button>
+          <select id="button_select" class="browser-default"></select>
+          <button type="button" id="add_button">Add button</button>
         </div>
 
         <button type="submit">Save</button>
         <button type="button" id="delete_button" class="delete_button">Delete</button>
       </form>
+      <p id="status_message" role="status" aria-live="polite"></p>
     </main>
   </body>
 </html>
