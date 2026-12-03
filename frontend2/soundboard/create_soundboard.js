@@ -1,5 +1,5 @@
-  const API_ORIGIN = "https://6afcab10892984c4494bd9fb.mockapi.io";
-  const API_URL = `${API_ORIGIN}`;
+const API_ORIGIN = "https://6afcab10892984c4494bd9fb.mockapi.io";
+const API_URL = `${API_ORIGIN}`;
 
 const form = document.getElementById("sound_form");
 
@@ -20,5 +20,5 @@ form.addEventListener("submit", async (event) => {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(newSounds),
   });
-  window.location.href = "index2.html";
+  window.location.href = "view_soundboard.html";
 });
