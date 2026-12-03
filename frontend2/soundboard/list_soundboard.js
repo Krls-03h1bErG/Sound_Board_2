@@ -1,4 +1,4 @@
-const API_ORIGIN = "https://6afcab10892984c4494bd9fb.mockapi.io/soundboard"; //https://6afcab10892984c4494bd9fb.mockapi.io/Soundboard
+const API_ORIGIN = "https://6afcab10892984c4494bd9fb.mockapi.io/Soundboard"; //https://6afcab10892984c4494bd9fb.mockapi.io/Soundboard
 const API_URL = `${API_ORIGIN}`;
 
 let all_soundboards = [];
