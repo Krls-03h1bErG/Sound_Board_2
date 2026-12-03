@@ -32,7 +32,7 @@ async function fetchClubs() {
 document.getElementById('soundboards').addEventListener('click', (event) => {
   const card = event.target.closest('.club_card[data-id]');
   if (!card || event.target.closest('.card_edit_button')) return;
-  window.location.href = `club.html?id=${card.dataset.id}`;
+  window.location.href = `soundboard.html?id=${card.dataset.id}`;
 });
 
 window.addEventListener("load", fetchClubs);
