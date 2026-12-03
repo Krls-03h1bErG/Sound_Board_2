@@ -22,7 +22,7 @@ async function fetchClubs() {
 
   // The add card always goes last
   document.getElementById('soundboards').innerHTML +=
-    `<a href='new_club.html' class='club_card add_card' aria-label='Create a new club'>
+    `<a href='create_soundboard.html' class='club_card add_card' aria-label='Create a new club'>
       <span class='plus'>+</span>
       <span class='add_label'>Add a new club</span>
     </a>`
