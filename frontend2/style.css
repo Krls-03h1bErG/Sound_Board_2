@@ -114,12 +114,13 @@ main {
 }
 
 .edit_button {
-  padding: 0.25rem 0.9rem;
+  padding: 0.5rem 10rem;
   border: 1px solid var(--accent-blue);
   border-radius: 999px;
   color: var(--accent-blue);
   font-weight: 600;
   text-decoration: none;
+  align-items: center;
 }
 
 .edit_button:hover {
@@ -189,8 +190,8 @@ main {
 }
 
 .card_edit_button {
-  align-self: flex-start;
-  margin-top: auto;
+  align-items: center;
+  margin:10 10 0.5rem ;
   padding: 0.25rem 0.9rem;
   border: 1px solid var(--accent-blue);
   border-radius: 999px;
@@ -202,6 +203,7 @@ main {
 .card_edit_button:hover {
   background-color: var(--accent-blue);
   color: #fff;
+  align-items: center;
 }
 
 .club_card:hover {
