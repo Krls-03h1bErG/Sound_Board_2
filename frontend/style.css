@@ -97,7 +97,11 @@ main {
   cursor: pointer;
 }
 
-.delete_student_button:hover,
+.delete_student_button:hover{
+  background-color: #a11b1b;
+  color: #fff;
+}
+
 .delete_student_button:focus {
   background-color: #a11b1b;
   color: #fff;
