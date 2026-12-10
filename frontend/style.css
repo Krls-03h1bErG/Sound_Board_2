@@ -54,6 +54,7 @@ main {
   background-color: #c62828;
 }
 
+
 .page_header {
   display: flex;
   align-items: center;
@@ -98,7 +99,7 @@ main {
 
 .delete_student_button:hover,
 .delete_student_button:focus {
-  background-color: #c62828;
+  background-color: #a11b1b;
   color: #fff;
 }
 
@@ -112,7 +113,7 @@ main {
 }
 
 .edit_button:hover {
-  background-color: #00693e;
+  background-color: #035734;
   color: #fff;
 }
 
@@ -190,7 +191,7 @@ main {
 }
 
 .card_edit_button:hover {
-  background-color: #00693e;
+  background-color: #035734;
   color: #fff;
 }
 
