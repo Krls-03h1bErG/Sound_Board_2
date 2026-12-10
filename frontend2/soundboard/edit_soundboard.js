@@ -13,6 +13,7 @@ const statusMessage = document.getElementById("status_message");
 
 let allButtons = [];
 let soundboardButtons = [];
+let soundboard = {};
 
 function showError(message, error) {
   console.error(error);
@@ -97,7 +98,7 @@ async function loadSoundboard() {
   await checkResponse(soundboardResponse, "Loading soundboard");
   await checkResponse(buttonsResponse, "Loading buttons");
 
-  const soundboard = await soundboardResponse.json();
+  soundboard = await soundboardResponse.json();
   allButtons = await buttonsResponse.json();
   if (!Array.isArray(allButtons)) {
     throw new Error("The button response is not a list");
@@ -111,13 +112,14 @@ async function loadSoundboard() {
   renderButtons();
 }
 
-async function saveButtons(buttons) {
+async function saveSoundboard(updates) {
   const response = await fetch(`${API_URL}/Soundboard/${soundboardId}`, {
-    method: "PATCH",
+    method: "PUT",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ Buttons: buttons }),
+    body: JSON.stringify({ ...soundboard, ...updates }),
   });
   await checkResponse(response, "Saving soundboard buttons");
+  soundboard = await response.json();
 }
 
 addButton.addEventListener("click", async () => {
@@ -125,7 +127,7 @@ addButton.addEventListener("click", async () => {
 
   const updatedButtons = [...soundboardButtons, buttonSelect.value];
   try {
-    await saveButtons(updatedButtons);
+    await saveSoundboard({ Buttons: updatedButtons });
     soundboardButtons = updatedButtons;
     statusMessage.textContent = "";
     renderButtons();
@@ -143,7 +145,7 @@ memberList.addEventListener("click", async (event) => {
     (id) => String(id) !== button.dataset.id
   );
   try {
-    await saveButtons(updatedButtons);
+    await saveSoundboard({ Buttons: updatedButtons });
     soundboardButtons = updatedButtons;
     statusMessage.textContent = "";
     renderButtons();
@@ -156,16 +158,11 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   try {
-    const response = await fetch(`${API_URL}/Soundboard/${soundboardId}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: nameInput.value.trim(),
-        image: imageInput.value.trim(),
-        Buttons: soundboardButtons,
-      }),
+    await saveSoundboard({
+      name: nameInput.value.trim(),
+      image: imageInput.value.trim(),
+      Buttons: soundboardButtons,
     });
-    await checkResponse(response, "Saving soundboard");
     window.location.href = "view_soundboard.html";
   } catch (error) {
     showError("Could not save the soundboard. Please try again.", error);
