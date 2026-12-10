@@ -1,24 +1,29 @@
 const API_ORIGIN = "https://6afcab10892984c4494bd9fb.mockapi.io";
 const API_URL = `${API_ORIGIN}`;
 
-const form = document.getElementById("sound_form");
+const form = document.getElementById("soundboard_form");
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const name = form.name.value.trim();
-  const newSound   = {
+  const newSoundboard = {
     name,
-    email: form.email.value.trim(),
-    avatar:
-      form.avatar.value.trim() ||
-      `https://api.dicebear.com/9.x/initials/svg?seed=${encodeURIComponent(name)}`,
+    image:
+      form.image.value.trim() ||
+      `https://picsum.photos/seed/${encodeURIComponent(name)}/420/2731`,
+    Buttons: [],
   };
 
-  await fetch(`${API_URL}/users`, {
+  const response = await fetch(`${API_URL}/Soundboard`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(newSounds),
+    body: JSON.stringify(newSoundboard),
   });
+
+  if (!response.ok) {
+    throw new Error(`Creating soundboard failed with status ${response.status}`);
+  }
+
   window.location.href = "view_soundboard.html";
 });

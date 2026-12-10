@@ -1,25 +1,28 @@
   const API_ORIGIN = "https://6afcab10892984c4494bd9fb.mockapi.io";
   const API_URL = `${API_ORIGIN}`;
 
-const form = document.getElementById("Button_form");
+const form = document.getElementById("button_form");
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  const name = form.name.value.trim();
+  const sound = form.sound.value.trim();
   const newButton = {
-    name,
-    email: form.email.value.trim(),
-    avatar:
-      form.avatar.value.trim() ||
-      `https://api.dicebear.com/9.x/initials/svg?seed=${encodeURIComponent(name)}`,
+    sound,
+    button_color: form.button_color.value,
+    text_color: form.text_color.value,
   };
 
-  await fetch(`${API_URL}/users`, {
+  const response = await fetch(`${API_URL}/Button`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(newButton),
   });
+
+  if (!response.ok) {
+    throw new Error(`Creating button failed with status ${response.status}`);
+  }
+
   window.location.href = "list_button.html";
 });
 
