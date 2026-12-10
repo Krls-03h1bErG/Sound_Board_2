@@ -98,12 +98,12 @@ main {
 }
 
 .delete_student_button:hover{
-  background-color: #a11b1b;
+  background-color: #751515;
   color: #fff;
 }
 
 .delete_student_button:focus {
-  background-color: #a11b1b;
+  background-color: #751515;
   color: #fff;
 }
 
